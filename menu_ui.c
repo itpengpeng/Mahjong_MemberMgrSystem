@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <time.h>
 #include "member_db.h"
 
 
@@ -78,6 +80,34 @@ void user_ui(char* user_id, int n)
 	printf("操作说明：\n");
 	printf("1.查询会员信息\n");
 	printf("0.退出系统");
+
+	MJ mj;
+
+	FILE* fp = fopen(MEMBER_INFO_FILE, "r+");
+	if(fp == NULL)
+	{
+		printf("卡片未注册，请联系管理员！\n");
+	}
+	while(fread(&mj, sizeof(mj), 1, fp) == 1)
+        {
+                if(strcmp(mj.card_id, user_id) == 0 || strcmp(mj.name, user_id) == 0 || strcmp(mj.phone, user_id) == 0)
+                       	break;
+        }
+	
+	size_t t = time(NULL);	
+	size_t t2 = t - mj.login_time;
+
+	if(mj.type == TIMES && t2 >= 28800)
+	{
+		mj.remain_cnt--;
+		mj.login_time = t;
+	}
+	
+	fseek(fp, -sizeof(mj), SEEK_CUR); // 回退到当前记录
+	fwrite(&mj, sizeof(mj), 1, fp);
+	fflush(fp);
+	fclose(fp);	
+
 	while(1)
 	{
 		printf("\n:>");

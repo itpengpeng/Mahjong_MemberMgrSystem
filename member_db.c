@@ -116,7 +116,8 @@ void user_reg(void)
 		printf("请输入次卡次数：");
 		scanf("%d", &mj.remain_cnt);
 	}
-	
+	//初次登录时间
+	mj.login_time = mj.reg_time;
 	// 卡片状态(0 正在使用，1 已删除)
 	mj.delete_state = 0;
 
@@ -415,6 +416,8 @@ void user_sea(char* user_id, int n)
 			time_demo(mj.reg_time);
 			printf("注册时间为：%d-%d-%d %d:%d:%d \n", times.year, times.month, times.day, times.hour, times.minute, times.second);
 			printf("剩余次数：%d\n", mj.remain_cnt);
+			time_demo(mj.login_time);
+			printf("上次登录时间为：%d-%d-%d %d:%d:%d \n", times.year, times.month, times.day, times.hour, times.minute, times.second);
 		}
 		else if(mj.type == MONTHLY)
 		{
@@ -429,6 +432,8 @@ void user_sea(char* user_id, int n)
 			printf("注册时间为：%d-%d-%d %d:%d:%d \n", times.year, times.month, times.day, times.hour, times.minute, times.second);
 			time_demo(mj.expire_time);
 			printf("月卡到期时间为：%d-%d-%d %d:%d:%d \n", times.year, times.month, times.day, times.hour, times.minute, times.second);
+			time_demo(mj.login_time);
+			printf("上次登录时间为：%d-%d-%d %d:%d:%d \n", times.year, times.month, times.day, times.hour, times.minute, times.second);
 		}
 		else if(mj.type == ANNUAL)
 		{
@@ -443,7 +448,8 @@ void user_sea(char* user_id, int n)
 			printf("注册时间为：%d-%d-%d %d:%d:%d \n", times.year, times.month, times.day, times.hour, times.minute, times.second);
 			time_demo(mj.expire_time);
 			printf("年卡到期时间为：%d-%d-%d %d:%d:%d \n", times.year, times.month, times.day, times.hour, times.minute, times.second);
-	
+			time_demo(mj.login_time);
+			printf("上次登录时间为：%d-%d-%d %d:%d:%d \n", times.year, times.month, times.day, times.hour, times.minute, times.second);
 		}
 	}
 	else if(mj.delete_state == 1)

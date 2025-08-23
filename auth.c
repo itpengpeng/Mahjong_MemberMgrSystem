@@ -34,21 +34,39 @@ int auth_verify_login(char* user_id)
 	{
 		printf("卡片未注册，请联系管理员！\n");
 	}
-	 while(fread(&mj, sizeof(mj), 1, fp) == 1)
+	while(fread(&mj, sizeof(mj), 1, fp) == 1)
         {
                 if(strcmp(mj.card_id, user_id) == 0 || strcmp(mj.name, user_id) == 0 || strcmp(mj.phone, user_id) == 0)
                        	break;
         }
 
-	if(feof(fp))
+	// 判断会员是否能使用	
+	size_t t = time(NULL);
+	if(mj.delete_state == 1)
 	{
+		printf("该会员已注销，请联系管理员！\n");
+		return -1;
+	}
+	else if(mj.type == TIMES && mj.remain_cnt <= 0)
+	{
+		printf("该会员次卡次数已用完，请联系管理员！\n");
+		return -1;
+	}
+	else if((mj.type == MONTHLY || mj.type == ANNUAL) && mj.expire_time < t)
+	{
+		printf("该会员会员卡已过期，请联系管理员！\n");
+		return -1;
+	}
+	else if(feof(fp))
+	{			
 		printf("卡片未注册，请联系管理员！\n");
+		return -1;
 	}
 	else
 	{
+		printf("登陆成功！\n");
 		return 1;
-	}
+	}		
 	
-
 	fclose(fp);
 }

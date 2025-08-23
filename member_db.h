@@ -41,6 +41,7 @@ typedef struct
         MemberType type;        // 会员类型
         int remain_cnt;         // 次卡剩余次数
         time_t expire_time;     // 到期时间
+        time_t login_time;      // 登录时间
         int delete_state;       // 删除状态，0 表示未删除，1 表示已删除
 } MJ;
 
