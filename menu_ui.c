@@ -35,29 +35,29 @@ void root_ui(char* user_id, int n)
 					printf("感谢您的使用，期待您的下次使用！\n");
 					exit(0);
 				}
+				break;
 			case 1:
 				{
 					// 开卡
 					user_reg();
-					break;
 				}
+				break;
 			case 2:
 				{
 					// 删除会员信息
 					user_del();
-					break;
 				}
+				break;
 			case 3:
 				{
 					// 修改会员信息
 					user_mod();
-					break;
 				}
+				break;
 			case 4:
 				{
 					// 查询会员信息
 					user_sea(user_id, n);
-					break;
 				}
 				break;
 

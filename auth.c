@@ -36,7 +36,7 @@ int auth_verify_login(char* user_id)
 	}
 	 while(fread(&mj, sizeof(mj), 1, fp) == 1)
         {
-                if(strcmp(mj.card_id, user_id) == 0)
+                if(strcmp(mj.card_id, user_id) == 0 || strcmp(mj.name, user_id) == 0 || strcmp(mj.phone, user_id) == 0)
                        	break;
         }
 

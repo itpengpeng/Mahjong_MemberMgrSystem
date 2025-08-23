@@ -145,7 +145,7 @@ void user_del()
 
 	char user_id[20];
 	MJ mj;
-	printf("请输入您要删除的卡号：");
+	printf("请输入您要删除的卡号/姓名/手机号：");
 	scanf("%s", user_id);
 	getchar();
 	
@@ -158,7 +158,7 @@ void user_del()
 	}	
 	while(fread(&mj, sizeof(mj), 1, fp) == 1)
 	{
-		if(strcmp(mj.card_id, user_id) == 0)
+		if(strcmp(mj.card_id, user_id) == 0 || strcmp(mj.name, user_id) == 0 || strcmp(mj.phone, user_id) == 0)
 			break;
 	}
 	if(feof(fp))
@@ -183,6 +183,7 @@ void user_del()
 	}
 
 	fclose(fp);
+	printf("\n\n");
 }
 
 
@@ -193,7 +194,7 @@ void user_mod()
 
 	MJ mj;
 	char user_id[20];
-	printf("\n请输入要修改用的的卡号：");
+	printf("\n请输入要修改用的卡号/姓名/手机号：");
 	scanf("%s", user_id);
 	getchar();
 	FILE* fp = fopen(MEMBER_INFO_FILE, "r+b");
@@ -206,7 +207,7 @@ void user_mod()
 
 	while(fread(&mj, sizeof(mj), 1, fp) == 1)
 	{
-		if(strcmp(mj.card_id, user_id) == 0)
+		if(strcmp(mj.card_id, user_id) == 0 || strcmp(mj.name, user_id) == 0 || strcmp(mj.phone, user_id) == 0)
 			break;
 	}
 
@@ -242,6 +243,7 @@ void user_mod()
 						fwrite(&mj, sizeof(mj), 1, fp);
 						fflush(fp);
 						fclose(fp);
+						printf("\n\n");
 						root_ui(mj.card_id, 0);
 					}
 				case 1:
@@ -360,6 +362,7 @@ void user_mod()
 	fflush(fp);
 	fclose(fp);
 
+	printf("\n\n");
 }
 
 // 查询用户信息
@@ -368,17 +371,17 @@ void user_sea(char* user_id, int n)
 	system("clear");
 
 	MJ mj;
-	char card_id[20];
+	char str[20];
 
 
 	if(n == 1)
 	{
-		strcpy(card_id, user_id);
+		strcpy(str, user_id);
 	}
 	else
 	{
-		printf("\n请输入卡号：");
-		scanf("%s", card_id);
+		printf("\n请输入卡号/性名/手机号：");
+		scanf("%s", str);
 		getchar();
 	}
 	FILE* fp = fopen(MEMBER_INFO_FILE, "rb");
@@ -390,7 +393,7 @@ void user_sea(char* user_id, int n)
 	}
 	while(fread(&mj, sizeof(mj), 1, fp) == 1)
 	{
-		if(strcmp(mj.card_id, card_id) == 0)
+		if(strcmp(mj.card_id, str) == 0 || strcmp(mj.phone, str) == 0 || strcmp(mj.name, str) == 0)
 			break;
 	}
 	

@@ -17,7 +17,7 @@ int main()
 	print_center("某某棋牌系统，欢迎您的使用！\n\n");
 	
 	printf("请登录。\n");
-	printf("请输入用户名或ID：");
+	printf("请输入用户名或ID或手机号：");
 	scanf("%s", name_id);
 	getchar();
 	
